@@ -11,7 +11,7 @@ public class CreateCustomerTest {
     private final CustomerClient client = new CustomerClient();
 
     @Test
-    public void deveCriarClienteComSucesso() {
+    public void deveCriarClienteComSuccess() {
 
         Customer body = Customer.builder()
                 .name("João")
@@ -22,6 +22,24 @@ public class CreateCustomerTest {
                 .then()
                 .statusCode(201)
                 .body("status", equalTo("ACTIVE"));
+    }
+
+    @Test
+    public void deveRetornarClientePeloIdComSucesso(){
+
+        client.getById("123")
+                .then()
+                .statusCode(200)
+                .body("id", equalTo("123"));
+
+    }
+
+    @Test
+    public void  deveRetornarClienteApprovedComSucesso(){
+        client.getById("123")
+                .then()
+                .statusCode(200)
+                .body("status", equalTo("APPROVED"));
     }
 }
 

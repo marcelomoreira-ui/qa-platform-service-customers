@@ -19,8 +19,11 @@ public class CustomerClient extends BaseClient implements CrudOperations<Custome
     }
 
     @Override
-    public Response getById(String s) {
-        return null;
+    public Response getById(String id) {
+
+        return request()
+                .baseUri(EnvironmentConfig.baseUrl())
+                .get("customers/"+id);
     }
 
     @Override
