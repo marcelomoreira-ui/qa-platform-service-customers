@@ -5,7 +5,7 @@ import lombok.Data;
 
 @Data
 @Builder
-public class Customers {
+public class Customer {
     private String name;
     private String status;
 }
