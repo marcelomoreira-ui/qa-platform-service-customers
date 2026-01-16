@@ -4,15 +4,31 @@ import br.com.claro.qa.platform.core.clients.BaseClient;
 import br.com.claro.qa.platform.core.interfaces.CrudOperations;
 import br.com.claro.qa.platform.customers.config.EnvironmentConfig;
 import br.com.claro.qa.platform.customers.models.Customer;
+import br.com.claro.qa.platform.customers.mocks.CustomerMockStatus;
 import io.restassured.response.Response;
-
-import java.lang.reflect.Type;
+import io.restassured.specification.RequestSpecification;
 
 public class CustomerClient extends BaseClient implements CrudOperations<Customer>{
+    // método base (uso normal)
+    private RequestSpecification customerRequest() {
+        return baseRequest();
+    }
 
+    // método com controle de mock
+    private RequestSpecification customerRequest(CustomerMockStatus mockStatus) {
+        RequestSpecification request = baseRequest();
+
+        if (EnvironmentConfig.isMock() && mockStatus != null) {
+            request.header("X-Customer-Status", mockStatus.name());
+        }
+
+        return request;
+    }
+
+    // ===== métodos públicos =====
     @Override
     public Response create(Customer customer) {
-        return request()
+        return customerRequest()
                 .baseUri(EnvironmentConfig.baseUrl())
                 .body(customer)
                 .post("/customers");
@@ -21,7 +37,7 @@ public class CustomerClient extends BaseClient implements CrudOperations<Custome
     @Override
     public Response getById(String id) {
 
-        return request()
+        return customerRequest()
                 .baseUri(EnvironmentConfig.baseUrl())
                 .get("customers/"+id);
     }
@@ -34,5 +50,13 @@ public class CustomerClient extends BaseClient implements CrudOperations<Custome
     @Override
     public Response delete(String s) {
         return null;
+    }
+
+    // método específico para mock
+    public Response getById(String id, CustomerMockStatus mockStatus) {
+
+        return customerRequest(mockStatus)
+                .baseUri(EnvironmentConfig.baseUrl())
+                .get("customers/"+id);
     }
 }

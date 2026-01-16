@@ -1,6 +1,7 @@
 package br.com.claro.qa.platform.customers.tests;
 
 import br.com.claro.qa.platform.customers.clients.CustomerClient;
+import br.com.claro.qa.platform.customers.mocks.CustomerMockStatus;
 import br.com.claro.qa.platform.customers.models.Customer;
 import org.junit.jupiter.api.Test;
 
@@ -36,7 +37,8 @@ public class CreateCustomerTest {
 
     @Test
     public void  deveRetornarClienteApprovedComSucesso(){
-        client.getById("123")
+
+        client.getById("123", CustomerMockStatus.APPROVED)
                 .then()
                 .statusCode(200)
                 .body("status", equalTo("APPROVED"));
